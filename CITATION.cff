@@ -7,5 +7,7 @@ authors:
     affiliation: "Institute of Postgraduate Education, Ba Ria-Vung Tau University"
     orcid: "https://orcid.org/0009-0008-2149-478X"
 version: "1.0.0"
+doi: "10.5281/zenodo.25413544"
+date-released: "2026-12-19"
 license: MIT
 repository-code: "https://github.com/FresherCod/vlm-evidence-erasure-abstention"

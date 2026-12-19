@@ -35,4 +35,4 @@ Code: MIT. Derived data: CC BY 4.0. See `LICENSE`.
 
 ## Citation
 
-See `CITATION.cff`. Archived on Zenodo: DOI to be added after the first release.
+See `CITATION.cff`. Archived on Zenodo: https://doi.org/10.5281/zenodo.25413544 (version 1.0.0).
