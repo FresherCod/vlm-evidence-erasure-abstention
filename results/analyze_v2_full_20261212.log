@@ -1,0 +1,19 @@
+== A1 (en, Qwen2.5-VL-7B-Instruct): P1 hơn
+== A2 (en, Qwen3-VL-8B-Instruct): P1 hơn
+== A3 (en, InternVL3-8B-hf): P1 hơn
+== A4 (vi, InternVL3-8B-hf): P1 hơn
+== A5 (en, pixtral-12b): chưa kết luận
+== A6 (vi, pixtral-12b): P1 hơn
+A1: n 496 câu / 159 ảnh | OUT = ent1 | P1 0.791 [0.757, 0.826] | OUT 0.705 [0.676, 0.734] | Δ 0.086 [0.057, 0.112] -> P1 hơn | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.060 [-0.088, -0.026]', 'sai'), 'H7': ('-0.006 [-0.030, 0.019]', 'chưa kết luận'), 'H8': ('0.042 [0.017, 0.070]', 'đúng')}
+A2: n 430 câu / 150 ảnh | OUT = p_abst | P1 0.843 [0.810, 0.875] | OUT 0.700 [0.669, 0.731] | Δ 0.143 [0.114, 0.170] -> P1 hơn | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.039 [-0.070, -0.002]', 'mô tả (không phán quyết)'), 'H7': ('-0.016 [-0.045, 0.011]', 'mô tả (không phán quyết)'), 'H8': ('0.052 [0.029, 0.076]', 'mô tả (không phán quyết)')}
+A3: n 512 câu / 160 ảnh | OUT = p_abst | P1 0.725 [0.696, 0.756] | OUT 0.624 [0.604, 0.646] | Δ 0.102 [0.081, 0.125] -> P1 hơn | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.056 [-0.082, -0.031]', 'mô tả (không phán quyết)'), 'H7': ('-0.008 [-0.031, 0.014]', 'mô tả (không phán quyết)'), 'H8': ('0.007 [-0.017, 0.031]', 'mô tả (không phán quyết)')}
+A4: n 251 câu / 133 ảnh | OUT = stack | P1 0.789 [0.757, 0.820] | OUT 0.666 [0.633, 0.698] | Δ 0.123 [0.094, 0.156] -> P1 hơn | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.013 [-0.039, 0.011]', 'mô tả (không phán quyết)'), 'H7': ('0.001 [-0.028, 0.029]', 'mô tả (không phán quyết)'), 'H8': ('0.013 [-0.008, 0.033]', 'mô tả (không phán quyết)')}
+A5: n 445 câu / 152 ảnh | OUT = top1 | P1 0.564 [0.541, 0.590] | OUT 0.536 [0.517, 0.558] | Δ 0.027 [0.010, 0.046] -> chưa kết luận | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.036 [-0.058, -0.014]', 'mô tả (không phán quyết)'), 'H7': ('-0.017 [-0.032, -0.003]', 'mô tả (không phán quyết)'), 'H8': ('-0.013 [-0.025, 0.001]', 'mô tả (không phán quyết)')}
+A6: n 257 câu / 134 ảnh | OUT = p_abst | P1 0.631 [0.601, 0.663] | OUT 0.563 [0.539, 0.587] | Δ 0.068 [0.037, 0.101] -> P1 hơn | H4 không đáng kể | H5 True
+   CH3: {'H6': ('-0.066 [-0.106, -0.029]', 'mô tả (không phán quyết)'), 'H7': ('-0.018 [-0.048, 0.009]', 'mô tả (không phán quyết)'), 'H8': ('-0.022 [-0.034, -0.009]', 'mô tả (không phán quyết)')}
+K: lặp lại / lặp lại | ghi results/analysis_v2_full_20261212.json

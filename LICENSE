@@ -1,6 +1,6 @@
-MIT License
+MIT License (code: code/, notebooks/)
 
-Copyright (c) 2026 Phuc Truong Dinh
+Copyright (c) 2026 Dinh Phuc Truong
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---------------------------------------------------------------------------
+Derived data (data_derived/, results/, protocols/) are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+The images and question-answer annotations of ViInfographicVQA and
+InfographicVQA are NOT included and remain under the terms of their sources.

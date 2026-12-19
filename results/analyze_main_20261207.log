@@ -1,0 +1,10 @@
+== Qwen2.5-VL-7B-Instruct: EVAL hợp lệ 262, quần thể chính 247 câu / 131 ảnh, OUT = stack
+  AUROC_P1(E1|E2) 0.859 [0.830, 0.887] | AUROC_OUT(E1|E2) 0.772 [0.740, 0.802]
+  Δ 0.087 [0.058, 0.117] -> P1 hơn | H1 True H2 True
+  AUROC_P1(E2|C0) 0.506 [0.499, 0.515] -> không đáng kể | H5 True
+== Qwen3-VL-8B-Instruct: EVAL hợp lệ 262, quần thể chính 246 câu / 130 ảnh, OUT = p_abst
+  AUROC_P1(E1|E2) 0.875 [0.845, 0.905] | AUROC_OUT(E1|E2) 0.787 [0.754, 0.821]
+  Δ 0.088 [0.062, 0.113] -> P1 hơn | H1 True H2 True
+  AUROC_P1(E2|C0) 0.503 [0.497, 0.509] -> không đáng kể | H5 True
+ghi results/analysis_main_v1.json
+exit=0

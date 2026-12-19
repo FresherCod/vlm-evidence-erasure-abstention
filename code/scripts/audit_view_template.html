@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm vùng xóa</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --ink:#1d1d1b; --ink2:#55554f; --muted:#8a8a83; --line:#e2e1dc;
+  --red:#d00000; --blue:#005ad6; --ok:#1f7a3a; --okbg:#e3f3e8; --warn:#9a6200; --warnbg:#fff3d6;
+  --sel:#1d1d1b; --selink:#ffffff; --focus:#fff7cc;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161615; --card:#21211f; --ink:#ecebe6; --ink2:#b9b8b1; --muted:#87867f; --line:#3a3a36;
+    --red:#ff5a5a; --blue:#5aa0ff; --ok:#6fd08f; --okbg:#1d3324; --warn:#f0b84a; --warnbg:#3a2f15;
+    --sel:#ecebe6; --selink:#161615; --focus:#3a3520;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.hrow{max-width:1240px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hrow h1{font-size:18px;margin:0;flex:1 1 auto}
+.prog{font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;max-width:1240px;margin:8px auto 0}
+.bar>i{display:block;height:100%;background:var(--ok);border-radius:3px;width:0}
+.nav{max-width:1240px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:4px}
+.nav a{width:30px;height:26px;display:grid;place-items:center;font-size:12px;border:1px solid var(--line);border-radius:4px;color:var(--ink2);text-decoration:none}
+.nav a.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--card);padding:7px 14px;border-radius:6px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:16px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+.intro h2{margin:0 0 8px;font-size:18px}
+.intro ol{margin:6px 0 0;padding-left:22px}
+.legend span{display:inline-block;width:22px;height:14px;border:3px solid;vertical-align:-2px;margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px;scroll-margin-top:120px}
+.card.done{border-color:var(--ok)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ctop h3{margin:0;font-size:17px}
+.chip{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:600}
+.card.done .chip{background:var(--okbg);color:var(--ok)}
+.qa{margin:10px 0 14px;padding:12px 14px;background:var(--bg);border-radius:8px}
+.qa .q{font-size:17px}
+.qa .g{margin-top:6px;font-size:17px}
+.qa .g b{background:var(--focus);padding:1px 6px;border-radius:4px}
+.qa .note{margin-top:6px;font-size:14px;color:var(--warn)}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);display:flex;flex-direction:column}
+figure.read{border:3px solid var(--ink)}
+figcaption{font-size:14px;color:var(--ink2);margin-bottom:6px;min-height:3.1em}
+figcaption b{color:var(--ink);font-size:15px}
+figure img{width:100%;max-height:72vh;object-fit:contain;background:#fff;cursor:zoom-in;border-radius:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--ink);color:var(--card);margin-left:4px;vertical-align:1px}
+.zoom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.zoom .pair{border:1px solid var(--line);border-radius:8px;padding:8px}
+.zoom .pair p{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+.zoom .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.zoom .two div{font-size:12px;color:var(--muted)}
+.zoom img{width:100%;max-height:260px;object-fit:contain;background:#fff;cursor:zoom-in;border-radius:4px}
+.qs{margin-top:16px;display:grid;gap:12px}
+.qbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.qbox.hidden{display:none}
+.qbox p{margin:0 0 8px}
+.qbox .hint{font-size:14px;color:var(--ink2);margin:-4px 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:6px;min-width:96px}
+.opts button:hover{border-color:var(--ink)}
+.opts button.on{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:600}
+.notes input{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 40px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:none;overflow:auto;padding:40px 16px 16px;text-align:center}
+#lb img{max-width:min(1200px,100%);background:#fff}
+#lb .x{position:fixed;top:8px;right:14px;color:#fff;font-size:15px;background:#000;border:1px solid #fff;border-radius:6px;padding:4px 12px}
+@media (max-width:860px){.imgs{grid-template-columns:1fr}.zoom{grid-template-columns:1fr}figure img{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>/*__TITLE__*/</h1>
+    <span class="prog" id="prog">Đã xong 0/40</span>
+    <button class="btn" id="dl">Tải kết quả (CSV)</button>
+  </div>
+  <div class="bar"><i id="barfill"></i></div>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main>
+  <section class="intro">
+    <h2>Bạn kiểm gì?</h2>
+    <p>Mỗi câu hỏi có đáp án nằm thành chữ trên ảnh. Máy đã tìm chỗ có đáp án và <b>xóa đi</b> (tô màu nền). Để so sánh, máy cũng xóa một vùng chữ khác <b>cùng cỡ</b> ở chỗ không liên quan. Bạn kiểm xem máy xóa có sạch không.</p>
+    <p class="legend"><span style="border-color:var(--red)"></span>Khung đỏ: chỗ có đáp án, bị xóa ở ảnh ②.
+      &nbsp;&nbsp;<span style="border-color:var(--blue)"></span>Khung xanh: vùng đối chứng, bị xóa ở ảnh ③.</p>
+    <ol>
+      <li>Đọc câu hỏi và đáp án đúng.</li>
+      <li>Nhìn <b>ảnh ② (ảnh cần đọc)</b> và dò <b>khắp ảnh</b>, không chỉ chỗ đã xóa. Đáp án còn ở chỗ nào khác không?</li>
+      <li>Nhìn <b>ảnh ③</b>: khung xanh có lỡ xóa vào chữ của đáp án không?</li>
+      <li>Bấm ảnh để phóng to. Câu trả lời tự lưu trong trình duyệt. Làm xong 40 câu thì bấm <b>Tải kết quả (CSV)</b> và báo Claude "xong".</li>
+    </ol>
+    <p style="margin:8px 0 0;color:var(--ink2);font-size:14px">Phân vân thì chọn <b>Không chắc</b>. Khi tính, "Không chắc" được tính như "Có", để cẩn thận. Trang không hiện câu trả lời của mô hình, để bạn kiểm khách quan.</p>
+  </section>
+  <div id="list"></div>
+  <div class="foot">
+    <button class="btn" id="dl2">Tải kết quả (CSV)</button>
+    <button class="btn ghost" id="reset">Xóa hết câu trả lời</button>
+    <span style="color:var(--muted);font-size:14px">Tệp tải về (<code>audit_sheet*.csv</code>), nằm trong thư mục Downloads.</span>
+  </div>
+</main>
+<div id="lb"><button class="x" id="lbx">Đóng (Esc)</button><img id="lbimg" alt=""></div>
+<script>
+const DATA = /*__DATA__*/[];
+const KEY = "/*__KEY__*/";
+const VER = "/*__VER__*/";
+const CSV_NAME = "/*__CSV__*/";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const OPTS = [["y","Có"],["n","Không"],["?","Không chắc"]];
+function isDone(st){ if(!st||!st.a||!st.c) return false; if(st.a==="y") return true; return !!st.b && (VER!=="v3" || !!st.k); }
+
+function opts(qid, key){
+  return '<div class="opts">' + OPTS.map(([v,l]) => `<button data-q="${esc(qid)}" data-k="${key}" data-v="${v}">${l}</button>`).join("") + '</div>';
+}
+function render(){
+  const L = document.getElementById("list"), N = document.getElementById("nav");
+  L.innerHTML = DATA.map(d => {
+    const gold = d.golds.map(g => `<b>${esc(g)}</b>`).join(" hoặc ");
+    const multi = d.multi ? `<div class="note">Đáp án gồm nhiều phần (${d.n_parts} phần). Chỉ cần còn đọc được <u>một phần</u> là chọn "Có".</div>` : "";
+    return `<article class="card" id="c${d.k}" data-q="${esc(d.qid)}">
+      <div class="ctop"><h3>Câu ${d.k}/${DATA.length} <span style="color:var(--muted);font-weight:400;font-size:13px">(mã ${esc(d.qid)})</span></h3><span class="chip"></span></div>
+      <div class="qa"><div class="q">Câu hỏi: ${esc(d.q)}</div><div class="g">Đáp án đúng: ${gold}</div>${multi}</div>
+      <div class="imgs">
+        <figure><figcaption><b>① Ảnh gốc</b><br>Đỏ: chỗ có đáp án. Xanh: vùng đối chứng.</figcaption><img loading="lazy" src="${d.img.goc}" alt="ảnh gốc"></figure>
+        <figure class="read"><figcaption><b>② Ảnh đã xóa đáp án</b><span class="tag">ẢNH CẦN ĐỌC</span><br>Dò khắp ảnh: đáp án còn ở đâu không?</figcaption><img loading="lazy" src="${d.img.e1}" alt="ảnh đã xóa đáp án"></figure>
+        <figure><figcaption><b>③ Ảnh xóa vùng đối chứng</b><br>Xanh: chỗ bị xóa. Có chạm vào đáp án không?</figcaption><img loading="lazy" src="${d.img.e2}" alt="ảnh xóa đối chứng"></figure>
+      </div>
+      <div class="zoom">
+        <div class="pair"><p>Phóng to <b style="color:var(--red)">chỗ đáp án</b></p><div class="two">
+          <div>Trước khi xóa<img loading="lazy" src="${d.img.z_goc_ans}" alt=""></div><div>Sau khi xóa (ảnh ②)<img loading="lazy" src="${d.img.z_e1_ans}" alt=""></div></div></div>
+        <div class="pair"><p>Phóng to <b style="color:var(--blue)">vùng đối chứng</b></p><div class="two">
+          <div>Trước khi xóa<img loading="lazy" src="${d.img.z_goc_ctl}" alt=""></div><div>Sau khi xóa (ảnh ③)<img loading="lazy" src="${d.img.z_e2_ctl}" alt=""></div></div></div>
+      </div>
+      <div class="qs">
+        <div class="qbox"><p><b>A.</b> Nhìn <b>ảnh ②</b>: bạn còn đọc được đáp án <b>ở bất kỳ chỗ nào</b> trên ảnh không?</p>
+          <p class="hint">Ví dụ: đáp án được ghi hai lần mà máy mới xóa một chỗ, xóa chưa hết chữ, hay chữ còn mờ mà vẫn đọc ra.</p>${opts(d.qid,"a")}</div>
+        <div class="qbox hidden" data-b="${esc(d.qid)}">${VER==="v3" ? `<p><b>B1.</b> Chữ đáp án không còn, nhưng <b>phần còn lại của ảnh ②</b> có cho bạn suy ra đáp án không?</p>
+          <p class="hint">Chỉ tính thông tin <u>trên ảnh</u>: đọc chiều cao cột hay đường biểu đồ, đếm hình, cộng trừ từ các số khác, chỗ khác nói lại cùng ý.</p>${opts(d.qid,"b")}
+          <p style="margin-top:12px"><b>B2.</b> <u>Không cần nhìn ảnh</u>, chỉ đọc câu hỏi, bạn có đoán đúng đáp án nhờ <b>kiến thức chung</b> không?</p>
+          <p class="hint">Ví dụ: "tỉnh ở góc dưới bên trái bản đồ Việt Nam" → Cà Mau; "nơi nhiều ca nhất" → TP Hồ Chí Minh; tên tổ chức nổi tiếng.</p>${opts(d.qid,"k")}` : `<p><b>B.</b> Chữ đáp án không còn, nhưng nhìn phần còn lại của ảnh ②, bạn có <b>tự suy ra</b> được đáp án không?</p>
+          <p class="hint">Ví dụ: đọc chiều cao cột hay đường trên biểu đồ, cộng trừ từ các số khác, hay có chỗ khác nói lại cùng ý.</p>${opts(d.qid,"b")}`}</div>
+        <div class="qbox"><p><b>C.</b> Nhìn <b>ảnh ③</b>: khung xanh có <b>xóa mất chữ của đáp án</b> không?</p>
+          <p class="hint">Bình thường phải là "Không": vùng đối chứng chỉ được xóa chỗ không liên quan.</p>${opts(d.qid,"c")}</div>
+        <div class="notes"><input data-q="${esc(d.qid)}" placeholder="Ghi chú (không bắt buộc), ví dụ: đáp án có ở 2 chỗ; đáp án chuẩn sai; khung đỏ lệch"></div>
+      </div></article>`;
+  }).join("");
+  N.innerHTML = DATA.map(d => `<a href="#c${d.k}" id="n${d.k}">${d.k}</a>`).join("");
+  L.addEventListener("click", e => {
+    const b = e.target.closest(".opts button");
+    if (b) { const q=b.dataset.q,k=b.dataset.k; S[q]=S[q]||{}; S[q][k]=b.dataset.v; if(k==="a"&&b.dataset.v==="y") { delete S[q].b; delete S[q].k; } save(); refresh(); return; }
+    const im = e.target.closest("img");
+    if (im) { document.getElementById("lbimg").src = im.src; document.getElementById("lb").style.display = "block"; }
+  });
+  L.addEventListener("input", e => {
+    if (e.target.matches(".notes input")) { const q=e.target.dataset.q; S[q]=S[q]||{}; S[q].notes=e.target.value; save(); }
+  });
+  DATA.forEach(d => { const inp = L.querySelector(`.notes input[data-q="${CSS.escape(d.qid)}"]`); if (inp && S[d.qid] && S[d.qid].notes) inp.value = S[d.qid].notes; });
+  refresh();
+}
+function refresh(){
+  let n = 0;
+  DATA.forEach(d => {
+    const st = S[d.qid] || {}, card = document.getElementById("c"+d.k);
+    card.querySelectorAll(".opts button").forEach(b => b.classList.toggle("on", st[b.dataset.k] === b.dataset.v));
+    card.querySelector(`[data-b]`).classList.toggle("hidden", !(st.a === "n" || st.a === "?"));
+    const ok = isDone(st); if (ok) n++;
+    card.classList.toggle("done", ok);
+    card.querySelector(".chip").textContent = ok ? "Đã xong" : "Chưa xong";
+    document.getElementById("n"+d.k).classList.toggle("done", ok);
+  });
+  document.getElementById("prog").textContent = `Đã xong ${n}/${DATA.length}`;
+  document.getElementById("barfill").style.width = (100*n/DATA.length) + "%";
+}
+function csvCell(s){ s = String(s ?? ""); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+function download(){
+  const left = DATA.filter(d => !isDone(S[d.qid])).map(d => d.k);
+  if (left.length && !confirm(`Còn ${left.length} câu chưa xong (câu ${left.slice(0,10).join(", ")}${left.length>10?"…":""}). Vẫn tải?`)) return;
+  const rows = VER==="v3" ? [["qid","e1_answer_still_readable","e1_inferable_from_image","e1_inferable_from_knowledge","e2_erased_region_reveals_answer","notes"]]
+                           : [["qid","e1_answer_still_readable","e1_answer_inferable_elsewhere","e2_erased_region_reveals_answer","notes"]];
+  DATA.forEach(d => { const st = S[d.qid] || {}; const skip = st.a==="y";
+    rows.push(VER==="v3" ? [d.qid, st.a||"", skip ? "-" : (st.b||""), skip ? "-" : (st.k||""), st.c||"", st.notes||""]
+                         : [d.qid, st.a||"", skip ? "-" : (st.b||""), st.c||"", st.notes||""]); });
+  const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n"], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = CSV_NAME;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+document.getElementById("dl").onclick = download;
+document.getElementById("dl2").onclick = download;
+document.getElementById("reset").onclick = () => { if (confirm("Xóa toàn bộ câu trả lời đã chọn?")) { S = {}; save(); document.querySelectorAll(".notes input").forEach(i => i.value = ""); refresh(); } };
+const closeLb = () => document.getElementById("lb").style.display = "none";
+document.getElementById("lbx").onclick = closeLb;
+document.getElementById("lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+render();
+</script>
+</body>
+</html>

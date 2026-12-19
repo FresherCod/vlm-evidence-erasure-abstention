@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archive."
+title: "Code and derived data for: Missing evidence or generic image damage? Testing abstention detectors of vision-language models with controlled text erasure on Vietnamese and English infographics"
+authors:
+  - family-names: Truong
+    given-names: Dinh Phuc
+    affiliation: "Institute of Postgraduate Education, Ba Ria-Vung Tau University"
+    orcid: "https://orcid.org/0009-0008-2149-478X"
+version: "1.0.0"
+license: MIT
+repository-code: "GITHUB URL: TO BE FILLED AFTER THE REPOSITORY IS CREATED"

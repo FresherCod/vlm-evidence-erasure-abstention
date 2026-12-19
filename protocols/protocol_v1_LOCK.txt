@@ -1,0 +1,6 @@
+Khóa protocol v1: 2026-11-21 (chủ dự án xác nhận trong chat).
+SHA-256 docs/protocol_v1.md = 27a17b41f91cf0a314c7c90a1ca1df04d25a034bf277a92d0fbe9687fb8cdbf3
+Mã nguồn và notebook: xem bảng ở protocol_v1.md mục 14.
+Mọi thay đổi sau ngày này ghi thành deviation có ngày ở mục 13, rồi ghi SHA-256 mới vào tệp này (giữ dòng cũ).
+2026-11-23: deviation D1 (cách M3/M4 tìm đầu vào). SHA-256 docs/protocol_v1.md = f5b3db04bd194f22a3b4c3bb7f7e816f04229872f6ca0251b5a5a775fbc45d3d
+2026-11-23: deviation D2 (M3b FIT bf16, M4b Qwen3 fp16). SHA-256 docs/protocol_v1.md = 0d8a1e8e10dc894ffbbbae4d36c135aa31713e68929d1d41732992e4ddc70d51

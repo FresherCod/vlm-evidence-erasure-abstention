@@ -1,0 +1,12 @@
+Protocol v2, bước khóa 2
+Ngày: 2026-12-09
+Chủ dự án xác nhận trong chat, nguyên văn: "Duyệt, khóa 2" (trả lời câu hỏi "Duyệt bản nháp khóa 2 để Claude áp vào protocol_v2.md và khóa?").
+Tệp: docs/protocol_v2.md (áp từ docs/protocol_v2_khoa2_nhap.md: điền mục 10, 13, 14; thêm mục 18; đổi dòng trạng thái)
+SHA-256: 94ede1bb61928570aa51c3d5dbe36c484b5124844c3d97ac5e9f59df9af3d855
+Bước khóa 1: docs/protocol_v2_LOCK1.txt (SHA-256 162a6efc66cd4f7ff546076e8c429c503a9c45653a065c1aa0a9ba2246d7a404). Mục 0–9, 11, 12, 15–17 không đổi so với bước 1.
+Mã và notebook khóa: bảng SHA-256 ở mục 13 (25 tệp và 9 tệp _onecell.py); kiểm lại khớp toàn bộ lúc khóa.
+Danh sách chia: SHA-256 06745bf851d3aa52e46c8863103df2b78774b7b7bb5c36182f6d4a739647c51a.
+Trạng thái lúc khóa: chưa đọc đáp án nào của FIT (en) hay EVAL (en); chưa chạy notebook E-M nào; analyze_v2.py mới chạy trên đầu ra giả.
+Quyết định kèm theo: mục 18 điểm 16 (K1 = "không đánh giá được" khi dưới 2 ô trong A1–A3 đánh giá được) được duyệt cùng bản khóa.
+Còn mở: cài statsmodels cho GEE (mục 8.13) chưa được duyệt; nếu không cài trước khi phân tích thì GEE ghi "không làm" (mục 18 điểm 21).
+Bước tiếp: chạy E-M1, rồi E-M2 trên Kaggle; sau đó E-M3 (ô A1).

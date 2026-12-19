@@ -1,0 +1,8 @@
+Protocol v2, bước khóa 1
+Ngày: 2026-12-08
+Chủ dự án xác nhận trong chat, nguyên văn: "Duyệt, khóa bước 1"
+Tệp: docs/protocol_v2.md (bản nháp 2; trước đó là docs/protocol_v2_draft.md, đã đổi tên lúc khóa)
+SHA-256: 162a6efc66cd4f7ff546076e8c429c503a9c45653a065c1aa0a9ba2246d7a404
+Phạm vi khóa: mục 0–9, 11, 12, 15 (thiết kế). Mục 10 (thăm dò) và 13 (mã, mức ngân sách, băm danh sách ảnh) điền ở bước khóa 2.
+Trạng thái lúc khóa: chưa nạp dữ liệu InfographicVQA vào lượt nào; chưa viết mã v2; chưa chạy gì của v2.
+Còn mở trước thăm dò T1: chủ dự án đọc điều khoản RRC (rrc.cvc.uab.es/?ch=17) và xác nhận trong chat.
